@@ -12,15 +12,12 @@ import (
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/speakeasy-api/huh"
-	"github.com/speakeasy-api/speakeasy-client-sdk-go/v3/pkg/models/operations"
-	"github.com/speakeasy-api/speakeasy-client-sdk-go/v3/pkg/models/shared"
 	"github.com/speakeasy-api/speakeasy-core/openapi"
 
 	timeAgo "github.com/dustin/go-humanize"
 	humanize "github.com/dustin/go-humanize/english"
 	"github.com/speakeasy-api/speakeasy/internal/charm/styles"
 	"github.com/speakeasy-api/speakeasy/internal/remote"
-	"github.com/speakeasy-api/speakeasy/internal/sdk"
 
 	"github.com/iancoleman/strcase"
 	"github.com/pkg/errors"
@@ -191,12 +188,11 @@ func sourceBaseForm(ctx context.Context, quickstart *Quickstart) (*QuickstartSta
 	defer cancel()
 	recentGenerations, err := remote.GetRecentWorkspaceGenerations(timeout)
 
-	hasTemplate := quickstart.Defaults.Template != nil && *quickstart.Defaults.Template != ""
 	hasSchemaPath := quickstart.Defaults.SchemaPath != nil && *quickstart.Defaults.SchemaPath != ""
 
 	// Retrieve recent namespaces and check if there are any available.
-	// If --from or --schema is provided, we will not check for recent generations.
-	hasRecentGenerations := !hasTemplate && !hasSchemaPath && err == nil && len(recentGenerations) > 0
+	// If --schema is provided, we will not check for recent generations.
+	hasRecentGenerations := !hasSchemaPath && err == nil && len(recentGenerations) > 0
 
 	// Determine if we should use a remote source. Defaults to true before the
 	// user has interacted with the form. Selecting a remote source requires
@@ -228,40 +224,11 @@ func sourceBaseForm(ctx context.Context, quickstart *Quickstart) (*QuickstartSta
 		}
 	}
 
-	var templateFile *shared.SchemaStoreItem
-
-	if hasTemplate {
-		templateFile, err = fetchTemplate(ctx, *quickstart.Defaults.Template)
-		if err == nil {
-			fileLocation, err = saveTemplateToDisk(ctx, templateFile)
-			if err != nil {
-				return nil, err
-			}
-
-			quickstart.SDKName = templateFile.SDKClassname
-
-			fmt.Println(
-				styles.RenderInfoMessage(
-					fmt.Sprintf("Using template '%s'", *quickstart.Defaults.Template),
-				) + "\n",
-			)
-		} else {
-			// fallthrough
-			fmt.Println(
-				styles.RenderInfoMessage(
-					fmt.Sprintf("Could not find template '%s'. Continuing with quickstart...", *quickstart.Defaults.Template),
-				) + "\n",
-			)
-		}
-	}
-
 	// Get org/workspace from auth context for registry shorthand expansion
 	orgSlug := auth.GetOrgSlugFromContext(ctx)
 	workspaceSlug := auth.GetWorkspaceSlugFromContext(ctx)
 
 	switch {
-	case hasTemplate && fileLocation != "":
-		quickstart.Defaults.TemplateData = templateFile
 	case quickstart.Defaults.SchemaPath != nil:
 		// Expand registry shorthand if applicable (e.g., "namespace" or "org/workspace/namespace@tag")
 		// For local files and URLs, this returns the input unchanged
@@ -782,43 +749,4 @@ func expandRegistryShorthand(schemaPath, orgSlug, workspaceSlug string) string {
 		// Invalid format (2 parts or 4+ parts)
 		return schemaPath
 	}
-}
-
-var (
-	ErrMsgFailedToFetchTemplate  = errors.New("failed to fetch template")
-	ErrMsgFailedToSaveTemplate   = errors.New("failed to save template")
-	ErrMsgFailedToDecodeTemplate = errors.New("failed to decode template")
-)
-
-func fetchTemplate(ctx context.Context, templateID string) (*shared.SchemaStoreItem, error) {
-	speakeasyClient, err := sdk.InitSDK()
-	if err != nil {
-		return nil, err
-	}
-
-	schemaStoreItem, err := speakeasyClient.SchemaStore.GetSchemaStoreItem(ctx, &operations.GetSchemaStoreItemRequestBody{
-		ID: &templateID,
-	})
-	if err != nil {
-		return nil, ErrMsgFailedToFetchTemplate
-	}
-
-	return schemaStoreItem.SchemaStoreItem, nil
-}
-
-func saveTemplateToDisk(_ context.Context, schemaStoreItem *shared.SchemaStoreItem) (string, error) {
-	tempDir := os.TempDir()
-	tempFile, err := os.Create(filepath.Join(tempDir, fmt.Sprintf("sandbox-%s.%s", schemaStoreItem.ID, schemaStoreItem.Format)))
-	if err != nil {
-		return "", ErrMsgFailedToSaveTemplate
-	}
-
-	_, err = tempFile.WriteString(schemaStoreItem.Spec)
-	if err != nil {
-		return "", ErrMsgFailedToSaveTemplate
-	}
-
-	defer tempFile.Close()
-
-	return tempFile.Name(), nil
 }

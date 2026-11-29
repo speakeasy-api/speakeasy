@@ -99,10 +99,6 @@ func NewTargetFormField(
 
 			packageName := sdkClassName
 
-			if quickstart.IsUsingTemplate && quickstart.Defaults.TemplateData != nil {
-				packageName = quickstart.Defaults.TemplateData.PackageName
-			}
-
 			switch targetName {
 			case "python":
 				description = description + "\nTo install your SDK, users will execute " + styles.Emphasized.Render("pip install %s")
@@ -144,10 +140,6 @@ func NewTargetFormField(
 			}
 		case "sdkPackageName":
 			sdkPackageName := sdkClassName
-
-			if quickstart.IsUsingTemplate && quickstart.Defaults.TemplateData != nil {
-				sdkPackageName = quickstart.Defaults.TemplateData.PackageName
-			}
 
 			if targetName == "go" {
 				description = "Root module package name. To instantiate your SDK, users will call " + styles.Emphasized.Render("%s.New()") + "\nFor additional information: https://go.dev/ref/spec#Packages"

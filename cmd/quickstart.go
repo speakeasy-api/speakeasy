@@ -45,9 +45,6 @@ type QuickstartFlags struct {
 	TargetType  string `json:"target"`
 	Output      string `json:"output"`
 
-	// If the quickstart should be based on a pre-existing template (hosted in the Speakeasy Registry)
-	From string `json:"from"`
-
 	// SDK name (e.g., "MyCompanySDK") - sets the SDK class name
 	Name string `json:"name"`
 
@@ -94,11 +91,6 @@ var quickstartCmd = &model.ExecutableCommand[QuickstartFlags]{
 			Name:        "target",
 			Shorthand:   "t",
 			Description: fmt.Sprintf("generation target (available options: [%s])", strings.Join(prompts.GetSupportedTargetNames(), ", ")),
-		},
-		flag.StringFlag{
-			Name:        "from",
-			Shorthand:   "f",
-			Description: "template to use for the quickstart command.\nCreate a new sandbox at https://app.speakeasy.com/sandbox",
 		},
 		flag.EnumFlag{
 			Name:          "output",
@@ -184,11 +176,6 @@ func quickstartCore(ctx context.Context, flags QuickstartFlags) error {
 	if flags.MCP {
 		mcpTarget := "mcp-typescript"
 		quickstartObj.Defaults.TargetType = &mcpTarget
-	}
-
-	if flags.From != "" {
-		quickstartObj.Defaults.Template = &flags.From
-		quickstartObj.IsUsingTemplate = true
 	}
 
 	if flags.Name != "" {
@@ -339,27 +326,6 @@ func quickstartCore(ctx context.Context, flags QuickstartFlags) error {
 			return err
 		}
 		quickstartObj.WorkflowFile.Sources[sourceName].Inputs[0].Location = workflow.LocationString(referencePath)
-	}
-
-	// If we are using a blueprint template, the original location will be a
-	// tempfile. We want therefore to move the tempfile to the output directory,
-	// and update the workflow file to point to the new location.
-	if quickstartObj.IsUsingTemplate {
-		oldInput := quickstartObj.WorkflowFile.Sources[sourceName].Inputs[0].Location
-
-		oldInputPath := oldInput.Resolve()
-		// parse the last part of the path to get the filename + extension
-		filename := filepath.Base(oldInputPath)
-
-		ext := filepath.Ext(filename)
-
-		newPath := filepath.Join(outDir, fmt.Sprintf("openapi%s", ext))
-
-		if err := os.Rename(oldInputPath, newPath); err != nil {
-			return errors.Wrapf(err, "failed to rename blueprint to openapi.yaml")
-		}
-
-		quickstartObj.WorkflowFile.Sources[sourceName].Inputs[0].Location = workflow.LocationString(newPath)
 	}
 
 	// Make sure the workflow file stays up to date
