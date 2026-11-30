@@ -52,28 +52,8 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/OverlayCompareResponse"
-  /suggest/method-names:
-    get:
-      summary: Suggest Method Names
-      description: Suggest method names for the current source.
-      operationId: suggestMethodNames
-      responses:
-        "200":
-          $ref: "#/components/responses/SuggestResponse"
 components:
   responses:
-    SuggestResponse:
-      description: Successful response
-      content:
-        application/json:
-          schema:
-            type: object
-            properties:
-              overlay:
-                type: string
-                description: The studio modifications overlay contents - this should be an overlay YAML document
-            required:
-              - overlay
     HealthResponse:
       description: Successful response
       content:

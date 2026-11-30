@@ -19,7 +19,3 @@ func Diagnose(ctx context.Context, schemaPath string) (suggestions.Diagnosis, er
 
 	return suggestions.Diagnose(ctx, *summary)
 }
-
-func ShouldSuggest(d suggestions.Diagnosis) bool {
-	return len(d) > 0
-}

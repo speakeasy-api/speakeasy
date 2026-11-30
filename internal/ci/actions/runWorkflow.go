@@ -64,7 +64,7 @@ func RunWorkflow(ctx context.Context) error {
 	var pr *github.PullRequest
 	if mode == environment.ModePR {
 		var err error
-		branchName, pr, err = g.FindExistingPR(environment.GetFeatureBranch(), environment.ActionRunWorkflow, sourcesOnly)
+		branchName, pr, err = g.FindExistingPR(environment.GetFeatureBranch(), sourcesOnly)
 		if err != nil {
 			return err
 		}
@@ -128,7 +128,7 @@ func RunWorkflow(ctx context.Context) error {
 			// For feature branches, we always commit to the branch so PRs can be manually resolved.
 			// For generation failures, the commit may be empty which is ok - it will be overwritten on future generations.
 			// For compilation failures or other failures, the generated code will be available in the failed feature branch.
-			if _, err := g.CommitAndPush(docVersion, resolvedVersion, "", environment.ActionRunWorkflow, false, versionReport); err != nil {
+			if _, err := g.CommitAndPush(docVersion, resolvedVersion, environment.ActionRunWorkflow, false, versionReport); err != nil {
 				logging.Debug("failed to commit and push: %v", err)
 				return err
 			}
@@ -212,7 +212,7 @@ func RunWorkflow(ctx context.Context) error {
 			return err
 		}
 
-		if _, err := g.CommitAndPush(docVersion, resolvedVersion, "", environment.ActionRunWorkflow, false, runRes.VersioningInfo.VersionReport); err != nil {
+		if _, err := g.CommitAndPush(docVersion, resolvedVersion, environment.ActionRunWorkflow, false, runRes.VersioningInfo.VersionReport); err != nil {
 			return err
 		}
 	}
@@ -222,13 +222,13 @@ func RunWorkflow(ctx context.Context) error {
 	// In matrix mode we still need to commit/push when no SDK files changed so
 	// the worker branch carries its generation report for finalization.
 	if mode == environment.ModeMatrix && runRes.GenInfo == nil && outputs["generation_report_file"] != "" {
-		if _, err := g.CommitAndPush("", resolvedVersion, "", environment.ActionRunWorkflow, false, runRes.VersioningInfo.VersionReport); err != nil {
+		if _, err := g.CommitAndPush("", resolvedVersion, environment.ActionRunWorkflow, false, runRes.VersioningInfo.VersionReport); err != nil {
 			return err
 		}
 	}
 
 	if sourcesOnly {
-		if _, err := g.CommitAndPush("", resolvedVersion, "", environment.ActionRunWorkflow, sourcesOnly, nil); err != nil {
+		if _, err := g.CommitAndPush("", resolvedVersion, environment.ActionRunWorkflow, sourcesOnly, nil); err != nil {
 			return err
 		}
 	}
@@ -321,7 +321,7 @@ func finalize(ctx context.Context, inputs finalizeInputs) error {
 	logging.Info("INPUT_ENABLE_SDK_CHANGELOG: %s", environment.GetSDKChangelog())
 	switch environment.GetMode() {
 	case environment.ModePR:
-		branchName, pr, err := inputs.Git.FindExistingPR(branchName, environment.ActionFinalize, inputs.SourcesOnly)
+		branchName, pr, err := inputs.Git.FindExistingPR(branchName, inputs.SourcesOnly)
 		if err != nil {
 			return err
 		}

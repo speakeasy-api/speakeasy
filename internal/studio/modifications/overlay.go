@@ -7,7 +7,6 @@ import (
 	"slices"
 	"strconv"
 
-	lo "github.com/samber/lo"
 	"github.com/speakeasy-api/speakeasy-core/suggestions"
 
 	"github.com/hashicorp/go-version"
@@ -99,45 +98,6 @@ func UpsertOverlayIntoSource(source *workflow.Source, overlayPath string) {
 			},
 		})
 	}
-}
-
-func GetModifiedTargets(dir, modificationType string) ([]string, error) {
-	overlayLocation, err := GetOverlayPath(dir)
-	if err != nil {
-		return nil, err
-	}
-	overlay, err := loader.LoadOverlay(overlayLocation)
-	if err != nil {
-		return nil, err
-	}
-
-	var targets []string
-	for _, action := range overlay.Actions {
-		if mod := suggestions.GetModificationExtension(action); mod != nil {
-			if modificationType == mod.Type {
-				targets = append(targets, action.Target)
-			}
-		}
-	}
-
-	return targets, nil
-}
-
-// Return new suggestions that are not already in the list of suggestions
-func RemoveAlreadySuggested(alreadySuggested []overlay.Action, newSuggestions []overlay.Action) []overlay.Action {
-	getKey := func(x overlay.Action, _ int) string {
-		if mod := suggestions.GetModificationExtension(x); mod != nil {
-			return mod.Type + ":" + x.Target
-		}
-		return ":" + x.Target
-	}
-
-	alreadySuggestedKeys := lo.Map(alreadySuggested, getKey)
-
-	return lo.Filter(newSuggestions, func(x overlay.Action, index int) bool {
-		key := getKey(x, index)
-		return !slices.Contains(alreadySuggestedKeys, key)
-	})
 }
 
 // If the new version is greater than the base version, return the new version

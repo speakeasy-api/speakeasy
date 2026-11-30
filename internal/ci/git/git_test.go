@@ -340,12 +340,6 @@ func TestGit_FindOrCreateBranch_SourceBranchAware(t *testing.T) {
 			action:         environment.ActionRunWorkflow,
 			expectedPrefix: "speakeasy-sdk-regen-feature-user-auth-v2-",
 		},
-		{
-			name:           "feature branch - suggestion",
-			sourceBranch:   "feature/api-changes",
-			action:         environment.ActionSuggest,
-			expectedPrefix: "speakeasy-openapi-suggestion-feature-api-changes-",
-		},
 	}
 
 	for _, tt := range tests {
@@ -815,11 +809,6 @@ func TestLegacyPRTitleWithoutBee(t *testing.T) {
 			current:  speakeasyDocsPRTitle,
 			expected: "chore: Update SDK Docs - ",
 		},
-		{
-			name:     "Suggest PR title",
-			current:  speakeasySuggestPRTitle,
-			expected: "chore: Suggest OpenAPI changes - ",
-		},
 	}
 
 	for _, tt := range tests {
@@ -894,121 +883,32 @@ func TestConfigureSystemGitAuth_FallbackHost(t *testing.T) {
 	assert.Contains(t, output, "https://github.com/")
 }
 
-func TestCreateSuggestionPR_SourceBranchAware(t *testing.T) {
-	tests := []struct {
-		name                  string
-		sourceBranch          string
-		expectedTitleContains []string
-		expectedBaseBranch    string
-	}{
-		{
-			name:                  "main branch - no source context",
-			sourceBranch:          "main",
-			expectedTitleContains: []string{"chore: 🐝 Suggest OpenAPI changes"},
-			expectedBaseBranch:    "main",
-		},
-		{
-			name:                  "master branch - no source context",
-			sourceBranch:          "master",
-			expectedTitleContains: []string{"chore: 🐝 Suggest OpenAPI changes"},
-			expectedBaseBranch:    "master",
-		},
-		{
-			name:                  "feature branch - includes source context",
-			sourceBranch:          "feature/openapi-updates",
-			expectedTitleContains: []string{"chore: 🐝 Suggest OpenAPI changes", "[feature-openapi-updates]"},
-			expectedBaseBranch:    "feature/openapi-updates",
-		},
-		{
-			name:                  "bugfix branch with special chars",
-			sourceBranch:          "bugfix/api-v1.2_fix",
-			expectedTitleContains: []string{"chore: 🐝 Suggest OpenAPI changes", "[bugfix-api-v1.2-fix]"},
-			expectedBaseBranch:    "bugfix/api-v1.2_fix",
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			// Set up test environment
-			if tt.sourceBranch == "main" || tt.sourceBranch == "master" {
-				t.Setenv("GITHUB_REF", "refs/heads/"+tt.sourceBranch)
-				t.Setenv("GITHUB_HEAD_REF", "")
-				t.Setenv("GITHUB_EVENT_NAME", "push")
-			} else {
-				t.Setenv("GITHUB_REF", "refs/pull/123/merge")
-				t.Setenv("GITHUB_HEAD_REF", tt.sourceBranch)
-				t.Setenv("GITHUB_BASE_REF", "main")
-				t.Setenv("GITHUB_EVENT_NAME", "pull_request")
-			}
-
-			// Test the title generation logic directly
-			title := getSuggestPRTitlePrefix()
-			sourceBranch := environment.GetSourceBranch()
-			isMainBranch := environment.IsMainBranch(sourceBranch)
-			if !isMainBranch {
-				sanitizedSourceBranch := environment.SanitizeBranchName(sourceBranch)
-				title = title + " [" + sanitizedSourceBranch + "]"
-			}
-
-			targetBaseBranch := environment.GetTargetBaseBranch()
-			if strings.HasPrefix(targetBaseBranch, "refs/") {
-				targetBaseBranch = strings.TrimPrefix(targetBaseBranch, "refs/heads/")
-			}
-
-			// Verify title contains expected parts
-			for _, expectedPart := range tt.expectedTitleContains {
-				assert.Contains(t, title, expectedPart, "Title should contain: %s", expectedPart)
-			}
-
-			// Verify base branch
-			assert.Equal(t, tt.expectedBaseBranch, targetBaseBranch)
-		})
-	}
-}
-
 func TestExpectedBranchPrefix(t *testing.T) {
 	tests := []struct {
 		name           string
 		sourceBranch   string
-		action         environment.Action
 		docsGeneration string
 		expected       string
 	}{
 		{
 			name:         "main - run workflow",
 			sourceBranch: "main",
-			action:       environment.ActionRunWorkflow,
 			expected:     "speakeasy-sdk-regen",
 		},
 		{
 			name:         "feature branch - run workflow",
 			sourceBranch: "feature/new-api",
-			action:       environment.ActionRunWorkflow,
 			expected:     "speakeasy-sdk-regen-feature-new-api",
-		},
-		{
-			name:         "main - suggest",
-			sourceBranch: "main",
-			action:       environment.ActionSuggest,
-			expected:     "speakeasy-openapi-suggestion",
-		},
-		{
-			name:         "feature branch - suggest",
-			sourceBranch: "feature/api-v2",
-			action:       environment.ActionSuggest,
-			expected:     "speakeasy-openapi-suggestion-feature-api-v2",
 		},
 		{
 			name:           "main - docs generation",
 			sourceBranch:   "main",
-			action:         environment.ActionRunWorkflow,
 			docsGeneration: "true",
 			expected:       "speakeasy-sdk-docs-regen",
 		},
 		{
 			name:           "feature branch - docs generation",
 			sourceBranch:   "feature/docs-update",
-			action:         environment.ActionRunWorkflow,
 			docsGeneration: "true",
 			expected:       "speakeasy-sdk-docs-regen-feature-docs-update",
 		},
@@ -1032,7 +932,7 @@ func TestExpectedBranchPrefix(t *testing.T) {
 				t.Setenv("INPUT_LANGUAGES", "")
 			}
 
-			result := expectedBranchPrefix(tt.action)
+			result := expectedBranchPrefix()
 			assert.Equal(t, tt.expected, result)
 		})
 	}

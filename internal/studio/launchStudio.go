@@ -75,7 +75,6 @@ func LaunchStudio(ctx context.Context, workflow *run.Workflow) error {
 		}
 	})
 	mux.HandleFunc("/overlays/compare", handler(handlers.compareOverlay))
-	mux.HandleFunc("/suggest/method-names", handler(handlers.suggestMethodNames))
 
 	port, err := searchForAvailablePort()
 	if err != nil {
