@@ -6,7 +6,7 @@ import (
 
 	"github.com/speakeasy-api/jq/pkg/playground"
 	"github.com/speakeasy-api/openapi/json"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 // JQSymbolicExecutionDocument applies JQ symbolic execution transformations to an OpenAPI document from a file path.

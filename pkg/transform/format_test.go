@@ -9,7 +9,7 @@ import (
 
 	"github.com/speakeasy-api/openapi/openapi"
 	"github.com/stretchr/testify/require"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 func TestFormat(t *testing.T) {

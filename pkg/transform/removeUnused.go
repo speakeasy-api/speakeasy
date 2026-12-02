@@ -7,7 +7,7 @@ import (
 
 	"github.com/speakeasy-api/openapi/openapi"
 	"github.com/speakeasy-api/speakeasy/internal/log"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 func RemoveUnused(ctx context.Context, schemaPath string, yamlOut bool, w io.Writer) error {
