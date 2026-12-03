@@ -17,7 +17,7 @@ import (
 	"github.com/speakeasy-api/speakeasy/internal/utils"
 
 	"github.com/speakeasy-api/speakeasy-core/suggestions"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 
 	"github.com/charmbracelet/lipgloss"
 	"github.com/speakeasy-api/openapi/overlay"

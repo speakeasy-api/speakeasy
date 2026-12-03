@@ -24,7 +24,7 @@ import (
 	"github.com/speakeasy-api/speakeasy/internal/studio/sdk/models/components"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 type TargetResults = map[string]components.TargetRunSummary
