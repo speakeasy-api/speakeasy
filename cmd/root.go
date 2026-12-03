@@ -100,7 +100,6 @@ func Init(version, artifactArch string) {
 	addCommand(rootCmd, tagCmd)
 	addCommand(rootCmd, cleanCmd)
 
-	addCommand(rootCmd, AskCmd)
 	addCommand(rootCmd, reproCmd)
 	addCommand(rootCmd, diffCmd)
 	addCommand(rootCmd, orphanedFilesCmd)
