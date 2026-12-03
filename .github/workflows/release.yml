@@ -70,7 +70,7 @@ jobs:
                   GIT_AUTH_TOKEN: ${{ steps.reader-token.outputs.token }}
               run: git config --global url."https://x-access-token:${env:GIT_AUTH_TOKEN}@github.com/speakeasy-api/".insteadOf "https://github.com/speakeasy-api/"
             - name: Setup Choco
-              uses: crazy-max/ghaction-chocolatey@2526f467ccbd337d307fe179959cabbeca0bc8c0 # v3.4.0
+              uses: crazy-max/ghaction-chocolatey@dff3862348493b11fba2fbc49147b6d2dfe09b66 # v4.0.0
               with:
                   args: --version
             - name: Mint token for the Homebrew tap
