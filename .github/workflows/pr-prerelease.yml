@@ -39,11 +39,23 @@ jobs:
         if: steps.check-release.outputs.exists == 'false'
         with:
           go-version-file: "go.mod"
+      - name: Mint token for private modules
+        if: steps.check-release.outputs.exists == 'false'
+        id: reader-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CLI_CI_READER_CLIENT_ID }}
+          private-key: ${{ secrets.CLI_CI_READER_PRIVATE_KEY }}
+          owner: speakeasy-api
+          repositories: |
+            speakeasy-core
+            speakeasy-agent-mode-content
+          permission-contents: read
       - name: Configure git for private modules
         if: steps.check-release.outputs.exists == 'false'
         env:
-          GIT_AUTH_TOKEN: ${{ secrets.BOT_REPO_TOKEN }}
-        run: git config --global url."https://speakeasybot:${GIT_AUTH_TOKEN}@github.com".insteadOf "https://github.com"
+          GIT_AUTH_TOKEN: ${{ steps.reader-token.outputs.token }}
+        run: git config --global url."https://x-access-token:${GIT_AUTH_TOKEN}@github.com/speakeasy-api/".insteadOf "https://github.com/speakeasy-api/"
       - uses: goreleaser/goreleaser-action@9ed2f89a662bf1735a48bc8557fd212fa902bebf # v6.1.0
         if: steps.check-release.outputs.exists == 'false'
         with:

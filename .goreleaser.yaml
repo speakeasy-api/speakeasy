@@ -38,6 +38,7 @@ brews:
     repository:
       owner: speakeasy-api
       name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     homepage: https://www.speakeasy.com
     description: The Speakeasy CLI for interacting with the Speakeasy Platform
     license: Apache-2.0
@@ -52,6 +53,7 @@ brews:
     repository:
       owner: speakeasy-api
       name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     homepage: https://www.speakeasy.com
     description: The Speakeasy CLI for interacting with the Speakeasy Platform
     license: Apache-2.0
