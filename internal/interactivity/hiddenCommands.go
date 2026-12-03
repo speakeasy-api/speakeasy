@@ -12,5 +12,4 @@ var CommandsHiddenFromInteractivity = []string{
 	"bump",
 	"tag",
 	"clean",
-	"ask",
 }
