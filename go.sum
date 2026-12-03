@@ -526,8 +526,8 @@ github.com/sourcegraph/conc v0.3.0 h1:OQTbbt6P72L20UqAkXXuLOj79LfEanQ+YQFNpLA9yS
 github.com/sourcegraph/conc v0.3.0/go.mod h1:Sdozi7LEKbFPqYX2/J+iBAM6HpqSLTASQIKqDmF7Mt0=
 github.com/sourcegraph/jsonrpc2 v0.2.2 h1:fCyU80iidEwcF9kWaj4ylOO1h8pT8P8sFGv8EKemLaw=
 github.com/sourcegraph/jsonrpc2 v0.2.2/go.mod h1:ZafdZgk/axhT1cvZAPOhw+95nz2I/Ra5qMlU4gTRwIo=
-github.com/speakeasy-api/easytemplate v0.12.4 h1:0xEm93tqPfdIWKUwgxvFgDLBmSDXlCImp+mQF3XZcOg=
-github.com/speakeasy-api/easytemplate v0.12.4/go.mod h1:UF8bFhTpyr1sHiEWacT7ULN67Bve6UIrTH7uvzdbTEY=
+github.com/speakeasy-api/easytemplate v0.12.6 h1:4weHA9ipIoblS+N1RG0fBEg7ZmDTzW2stiC8/JuPAzE=
+github.com/speakeasy-api/easytemplate v0.12.6/go.mod h1:UF8bFhTpyr1sHiEWacT7ULN67Bve6UIrTH7uvzdbTEY=
 github.com/speakeasy-api/generation-context v1.1.0 h1:VndzBP6wdkk1yp7DGA/lgAMH+qudMLYf2I5wuXscs+8=
 github.com/speakeasy-api/generation-context v1.1.0/go.mod h1:AxqOSyH55Kp70pQynKl0nSlpke6P3/FlnFL//7sPM50=
 github.com/speakeasy-api/git-diff-parser v0.2.0 h1:fvPsWhTqTt+8j9Kx4eXF6kRRqDUC60gy0VII4PnjIHA=
@@ -548,8 +548,8 @@ github.com/speakeasy-api/libopenapi v0.21.11-fixhiddencomps-fixed h1:enPqwWkhlsv
 github.com/speakeasy-api/libopenapi v0.21.11-fixhiddencomps-fixed/go.mod h1:Gc8oQkjr2InxwumK0zOBtKN9gIlv9L2VmSVIUk2YxcU=
 github.com/speakeasy-api/openapi v1.25.0 h1:xyJ5ZzW4YwStT2ICo0o7v9M890J7VpsR7AqhQSZnwl4=
 github.com/speakeasy-api/openapi v1.25.0/go.mod h1:9gGkzi9jNspEbcB08zta+IjzAi5Zy4QgSEQfF/LSrbQ=
-github.com/speakeasy-api/openapi-generation/v2 v2.969.4 h1:80MivTovH8TeT/3CQnk/D00et7CqEok0mLA6Y6DkW/4=
-github.com/speakeasy-api/openapi-generation/v2 v2.969.4/go.mod h1:Azh8TH8udBY3ajS0Pdfd4AY5TytkvWha9JoWnOFCcYE=
+github.com/speakeasy-api/openapi-generation/v2 v2.969.7 h1:kf26U36k13BOXlAqOlVDdXqIsOsPEdaaAG8+ALbpNZQ=
+github.com/speakeasy-api/openapi-generation/v2 v2.969.7/go.mod h1:9lsfxpKFsJlMUDZ5RULU4K6GyLA0ImEAj+bUmQWbsQg=
 github.com/speakeasy-api/openapi/openapi/linter/customrules v0.0.0-20260206023826-2483fb8e98b4 h1:gV+lYeVNNJG9X3Sl9Su3cRh1iF/oNqzvb5Ijq2QR8jY=
 github.com/speakeasy-api/openapi/openapi/linter/customrules v0.0.0-20260206023826-2483fb8e98b4/go.mod h1:1zQpVio7X6QJDtyNdUguCgZ+IC7CzKhhjvNgJdvGVF0=
 github.com/speakeasy-api/sdk-gen-config v1.62.1-0.20261124155323-a0ab28b50fad h1:E4MUoZW+JMYlafsCywNNvpuDmnLFN6EwmzLUaE0VYoQ=
