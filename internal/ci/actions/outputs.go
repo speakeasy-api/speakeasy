@@ -1,8 +1,6 @@
 package actions
 
 import (
-	"crypto/rand"
-	"encoding/base64"
 	"fmt"
 	"os"
 
@@ -23,18 +21,6 @@ func setOutputs(outputs map[string]string) error {
 	defer f.Close()
 
 	for k, v := range outputs {
-		if k == "cli_output" {
-			delimiter, err := randomDelimiter()
-			if err != nil {
-				return err
-			}
-
-			err = printAndWriteString(f, fmt.Sprintf("%s<<%s\n%s\n%s\n", k, delimiter, v, delimiter))
-			if err != nil {
-				return err
-			}
-			continue
-		}
 		err = printAndWriteString(f, fmt.Sprintf("%s=%s\n", k, v))
 		if err != nil {
 			return err
@@ -53,13 +39,4 @@ func printAndWriteString(f *os.File, out string) error {
 		}
 	}
 	return nil
-}
-
-func randomDelimiter() (string, error) {
-	b := make([]byte, 15)
-	_, err := rand.Read(b)
-	if err != nil {
-		return "", fmt.Errorf("error generating random delimiter: %w", err)
-	}
-	return base64.StdEncoding.EncodeToString(b), nil
 }

@@ -253,7 +253,7 @@ func convertTestReportsToCommentFormat(reports map[string]TargetTestReportFile) 
 }
 
 func resolveTargetBranchName(g *cigit.Git, baseBranch string) (string, error) {
-	branchName, _, err := g.FindExistingPR("", environment.ActionRunWorkflow, false)
+	branchName, _, err := g.FindExistingPR("", false)
 	if err != nil {
 		return "", err
 	}

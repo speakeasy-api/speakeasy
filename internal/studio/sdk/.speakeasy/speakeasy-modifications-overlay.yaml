@@ -33,13 +33,3 @@ actions:
     update:
       x-speakeasy-group: health
       x-speakeasy-name-override: check
-  - target: $["paths"]["/suggest/method-names"]["get"]
-    x-speakeasy-modification:
-      created_at: 1725122168100
-      reviewed_at: 1725122245820
-      type: method-name
-      before: sdk.<no_group>.suggestMethodNames()
-      after: sdk.suggest.methodNames()
-    update:
-      x-speakeasy-group: suggest
-      x-speakeasy-name-override: methodNames

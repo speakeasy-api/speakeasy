@@ -402,16 +402,6 @@ func (w *Workflow) printSourceSuccessMessage(ctx context.Context) {
 			appendReportLocation(*sourceRes.ChangeReport)
 		}
 
-		// TODO: reintroduce with studio
-		// if sourceRes.Diagnosis != nil && suggest.ShouldSuggest(sourceRes.Diagnosis) {
-		//	baseURL := auth.GetWorkspaceBaseURL(ctx)
-		//	link := fmt.Sprintf(`%s/apis/%s/suggest`, baseURL, w.lockfile.Sources[sourceID].SourceNamespace)
-		//	link = links.Shorten(ctx, link)
-		//
-		//	msg := fmt.Sprintf("%s %s", styles.Dimmed.Render(sourceRes.Diagnosis.Summarize()+"."), styles.DimmedItalic.Render(link))
-		//	additionalLines = append(additionalLines, fmt.Sprintf("`└─Improve with AI:` %s", msg))
-		//}
-
 		msg := fmt.Sprintf("%s\n%s\n", styles.Success.Render(heading), strings.Join(additionalLines, "\n"))
 		logger.Println(msg)
 	}
