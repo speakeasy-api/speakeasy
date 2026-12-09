@@ -44,6 +44,7 @@ Use this CLI to:
 
 Generate from OpenAPI Specs:
 - Client and Server SDKs in GO, Python, TypeScript, Java, PHP, C#, Ruby
+- Rust client SDKs (alpha)
 - Postman collections
 - Terraform providers
 - MCP Servers
