@@ -47,7 +47,8 @@ jobs:
           version: v2.12.2
           args: --timeout=10m --verbose
   build-test:
-    name: Build & Test
+    # Branch protection requires the existing per-OS check names.
+    name: Build & Test (${{ matrix.os }})
     if: ${{ github.event.pull_request.draft == false }}
     permissions:
       contents: read
@@ -57,9 +58,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on:
-      group: "${{ matrix.os }}-large"
+        include:
+          - os: ubuntu-latest
+            # Python 3.9 and the pinned Ruby setup both support 24.04.
+            runner: ubuntu-24.04
+          - os: windows-latest
+            runner:
+              group: windows-latest-large
+    runs-on: ${{ matrix.runner }}
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
