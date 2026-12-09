@@ -154,6 +154,8 @@ func getTargetDisplay(target string) string {
 		return "Postman"
 	case "ruby":
 		return "Ruby"
+	case "rust":
+		return "Rust"
 	}
 
 	return target
