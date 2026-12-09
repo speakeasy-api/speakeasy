@@ -106,6 +106,9 @@ func testQuickstartForTarget(t *testing.T, target string, tempBinary string) {
 		"--target", target,
 		"--output", "console",
 	)
+	if target == "rust" {
+		quickstartCmd.Args = append(quickstartCmd.Args, "--package-name", "petstore-rust")
+	}
 	quickstartCmd.Dir = testDir
 	quickstartCmd.WaitDelay = 30 * time.Second
 
@@ -261,7 +264,9 @@ func verifyTargetSpecificFiles(t *testing.T, generatedDir, target string) {
 	case "php":
 		checkFileExists(t, generatedDir, "composer.json")
 	case "rust":
-		require.FileExists(t, filepath.Join(generatedDir, "Cargo.toml"))
+		manifest, err := os.ReadFile(filepath.Join(generatedDir, "Cargo.toml"))
+		require.NoError(t, err)
+		require.Contains(t, string(manifest), `name = "petstore-rust"`)
 		require.FileExists(t, filepath.Join(generatedDir, "src", "lib.rs"))
 	case "ruby":
 		checkFileExists(t, generatedDir, "Gemfile")

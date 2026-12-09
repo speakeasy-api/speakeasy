@@ -63,6 +63,9 @@ var quickstartScopedKeys = map[string][]string{
 		"packageName",
 		"module",
 	},
+	"rust": {
+		"packageName",
+	},
 }
 
 var ignoredKeys = []string{
