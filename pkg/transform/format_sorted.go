@@ -9,7 +9,7 @@ import (
 
 	openapijson "github.com/speakeasy-api/openapi/json"
 	"github.com/speakeasy-api/openapi/sortfmt"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 // FormatSortedDocument formats a JSON or YAML document from a file using deterministic ordering.

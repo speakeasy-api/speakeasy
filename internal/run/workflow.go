@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/speakeasy-api/speakeasy/registry"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 
 	"github.com/speakeasy-api/openapi-generation/v2/pkg/generate"
 	"github.com/speakeasy-api/sdk-gen-config/workflow"

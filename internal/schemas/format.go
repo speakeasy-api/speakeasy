@@ -7,7 +7,7 @@ import (
 
 	"github.com/speakeasy-api/openapi/json"
 	"github.com/speakeasy-api/speakeasy/internal/utils"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 // Format reformats a document to the desired output format while preserving key ordering

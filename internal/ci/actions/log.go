@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/speakeasy-api/speakeasy/internal/ci/environment"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 const defaultAPIURL = "https://api.prod.speakeasyapi.dev"

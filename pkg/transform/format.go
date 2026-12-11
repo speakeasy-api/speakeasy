@@ -7,7 +7,7 @@ import (
 	"slices"
 
 	"github.com/speakeasy-api/openapi/openapi"
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 // NodeType represents the type of YAML node structure we're dealing with
