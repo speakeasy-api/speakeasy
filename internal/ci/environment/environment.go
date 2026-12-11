@@ -24,16 +24,14 @@ const (
 type Action string
 
 const (
-	ActionValidate           Action = "validate"
-	ActionRunWorkflow        Action = "run-workflow"
-	ActionSuggest            Action = "suggest"
-	ActionFinalize           Action = "finalize"
-	ActionFinalizeSuggestion Action = "finalize-suggestion"
-	ActionRelease            Action = "release"
-	ActionLog                Action = "log-result"
-	ActionPublishEvent       Action = "publish-event"
-	ActionTag                Action = "tag"
-	ActionTest               Action = "test"
+	ActionValidate     Action = "validate"
+	ActionRunWorkflow  Action = "run-workflow"
+	ActionFinalize     Action = "finalize"
+	ActionRelease      Action = "release"
+	ActionLog          Action = "log-result"
+	ActionPublishEvent Action = "publish-event"
+	ActionTag          Action = "tag"
+	ActionTest         Action = "test"
 )
 
 const (
@@ -143,10 +141,6 @@ func GetPinnedSpeakeasyVersion() string {
 	return os.Getenv("INPUT_SPEAKEASY_VERSION")
 }
 
-func GetMaxSuggestions() string {
-	return os.Getenv("INPUT_MAX_SUGGESTIONS")
-}
-
 func GetMaxValidationWarnings() (int, error) {
 	maxVal := os.Getenv("INPUT_MAX_VALIDATION_WARNINGS")
 	if maxVal == "" {
@@ -185,10 +179,6 @@ func GetOpenAPIDocs() string {
 
 func GetOverlayDocs() string {
 	return os.Getenv("INPUT_OVERLAY_DOCS")
-}
-
-func GetOpenAPIDocOutput() string {
-	return os.Getenv("INPUT_OPENAPI_DOC_OUTPUT")
 }
 
 func GetLanguages() string {
@@ -280,10 +270,6 @@ func GetBranchName() string {
 
 func GetFeatureBranch() string {
 	return strings.TrimSpace(os.Getenv("INPUT_FEATURE_BRANCH"))
-}
-
-func GetCliOutput() string {
-	return os.Getenv("INPUT_CLI_OUTPUT")
 }
 
 // check for labeled/unlabeled actions

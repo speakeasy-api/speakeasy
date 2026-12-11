@@ -22,34 +22,12 @@ import (
 	"github.com/speakeasy-api/speakeasy/internal/schemas"
 	"github.com/speakeasy-api/speakeasy/internal/studio/modifications"
 	"github.com/speakeasy-api/speakeasy/internal/studio/sdk/models/components"
+	"go.yaml.in/yaml/v3"
 	"golang.org/x/text/cases"
 	"golang.org/x/text/language"
-	"go.yaml.in/yaml/v3"
 )
 
 type TargetResults = map[string]components.TargetRunSummary
-
-func runSource(ctx context.Context, workflowRunner *run.Workflow, sourceID string) (*run.SourceResult, error) {
-	workflowRunnerPtr, err := workflowRunner.Clone(
-		ctx,
-		run.WithSkipCleanup(),
-		run.WithSkipLinting(),
-		run.WithSkipGenerateLintReport(),
-		run.WithSkipSnapshot(true),
-		run.WithSkipChangeReport(true),
-	)
-	if err != nil {
-		return nil, fmt.Errorf("error cloning workflow runner: %w", err)
-	}
-	workflowRunner = workflowRunnerPtr
-
-	_, sourceResult, err := workflowRunner.RunSource(ctx, workflowRunner.RootStep, sourceID, "", "")
-	if err != nil {
-		return nil, fmt.Errorf("error running source: %w", err)
-	}
-
-	return sourceResult, nil
-}
 
 func onSourceResult(ctx context.Context, w http.ResponseWriter, flusher http.Flusher, workflowRunner *run.Workflow, sourceID, overlayPath string) run.SourceResultCallback {
 	return func(sourceResult *run.SourceResult, sourceStep run.SourceStepID) error {

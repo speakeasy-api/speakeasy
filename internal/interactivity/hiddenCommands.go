@@ -5,7 +5,6 @@ package interactivity
 var CommandsHiddenFromInteractivity = []string{
 	"auth",
 	"update",
-	"suggest",
 	"completion",
 	"help",
 	"migrate",
@@ -13,5 +12,4 @@ var CommandsHiddenFromInteractivity = []string{
 	"bump",
 	"tag",
 	"clean",
-	"ask",
 }

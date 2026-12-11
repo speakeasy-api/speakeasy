@@ -7,19 +7,14 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"os"
 	"sync"
 
 	"github.com/speakeasy-api/openapi/overlay"
-	"github.com/speakeasy-api/openapi/overlay/loader"
 	"github.com/speakeasy-api/speakeasy-core/errors"
 	"github.com/speakeasy-api/speakeasy-core/events"
 	"github.com/speakeasy-api/speakeasy/internal/env"
-	"github.com/speakeasy-api/speakeasy/internal/log"
 	"github.com/speakeasy-api/speakeasy/internal/run"
-	"github.com/speakeasy-api/speakeasy/internal/studio/modifications"
 	"github.com/speakeasy-api/speakeasy/internal/studio/sdk/models/components"
-	"github.com/speakeasy-api/speakeasy/internal/suggest"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -250,48 +245,6 @@ func (h *StudioHandlers) compareOverlay(ctx context.Context, w http.ResponseWrit
 	err = json.NewEncoder(w).Encode(response)
 	if err != nil {
 		return errors.ErrBadRequest.Wrap(fmt.Errorf("error encoding response: %w", err))
-	}
-
-	return nil
-}
-
-func (h *StudioHandlers) suggestMethodNames(ctx context.Context, w http.ResponseWriter, r *http.Request) error {
-	sourceResult, err := runSource(h.Ctx, h.WorkflowRunner, h.SourceID)
-	if err != nil {
-		return fmt.Errorf("error running source: %w", err)
-	}
-
-	specBytes, err := os.ReadFile(sourceResult.OutputPath)
-	if err != nil {
-		return fmt.Errorf("error reading output spec: %w", err)
-	}
-
-	suggestOverlay, err := suggest.SuggestOperationIDs(h.Ctx, specBytes, sourceResult.OutputPath)
-	if err != nil {
-		return fmt.Errorf("error suggesting method names: %w", err)
-	}
-
-	if h.OverlayPath != "" {
-		existingOverlay, err := loader.LoadOverlay(h.OverlayPath)
-		if err != nil {
-			log.From(ctx).Warnf("error loading existing overlay: %s", err.Error())
-		} else {
-			// Theoretically this shouldn't be necessary anymore because suggestions are filtered by suggest.SuggestOperationIDs
-			suggestOverlay.Actions = modifications.RemoveAlreadySuggested(existingOverlay.Actions, suggestOverlay.Actions)
-		}
-	}
-
-	yamlBytes, err := yaml.Marshal(suggestOverlay)
-	if err != nil {
-		return fmt.Errorf("error marshaling overlay to yaml: %w", err)
-	}
-	overlayAsYaml := string(yamlBytes)
-
-	data := components.SuggestResponse{Overlay: overlayAsYaml}
-
-	err = json.NewEncoder(w).Encode(data)
-	if err != nil {
-		return fmt.Errorf("error encoding method name suggestions: %w", err)
 	}
 
 	return nil

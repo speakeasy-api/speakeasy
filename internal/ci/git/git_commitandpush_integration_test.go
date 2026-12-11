@@ -59,7 +59,6 @@ func TestCommitAndPush_Integration_UnsignedDefaultBranch(t *testing.T) {
 	commitHash, err := g.CommitAndPush(
 		"openapi-doc-v1",
 		"1.500.0",
-		"",
 		"run-workflow",
 		false,
 		(*versioning.MergedVersionReport)(nil),

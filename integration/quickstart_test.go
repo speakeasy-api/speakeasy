@@ -52,8 +52,8 @@ func TestQuickstart(t *testing.T) { //nolint:paralleltest // Windows quickstarts
 
 func shouldSkipTarget(t *testing.T, target string) bool {
 	t.Helper()
-	// Skip Alpha languages as they have different behavior
-	if isAlphaTarget(target) {
+	// Rust is available in quickstart while in alpha. Other alpha targets stop at the access prompt.
+	if target != "rust" && isAlphaTarget(target) {
 		t.Skipf("Skipping %s as it's an Alpha language", target)
 		return true
 	}
@@ -106,6 +106,9 @@ func testQuickstartForTarget(t *testing.T, target string, tempBinary string) {
 		"--target", target,
 		"--output", "console",
 	)
+	if target == "rust" {
+		quickstartCmd.Args = append(quickstartCmd.Args, "--package-name", "petstore-rust")
+	}
 	quickstartCmd.Dir = testDir
 	quickstartCmd.WaitDelay = 30 * time.Second
 
@@ -139,6 +142,10 @@ func testQuickstartForTarget(t *testing.T, target string, tempBinary string) {
 	runOutput, err := runCmd.CombinedOutput()
 	if runCtx.Err() != nil {
 		t.Fatalf("Speakeasy run timed out for target %s; output so far:\n%s", target, string(runOutput))
+	}
+
+	if target == "rust" {
+		require.NoError(t, err, "Rust workflow regeneration failed:\n%s", runOutput)
 	}
 
 	if err != nil {
@@ -256,6 +263,11 @@ func verifyTargetSpecificFiles(t *testing.T, generatedDir, target string) {
 		checkFileExists(t, generatedDir, "go.mod")
 	case "php":
 		checkFileExists(t, generatedDir, "composer.json")
+	case "rust":
+		manifest, err := os.ReadFile(filepath.Join(generatedDir, "Cargo.toml"))
+		require.NoError(t, err)
+		require.Contains(t, string(manifest), `name = "petstore-rust"`)
+		require.FileExists(t, filepath.Join(generatedDir, "src", "lib.rs"))
 	case "ruby":
 		checkFileExists(t, generatedDir, "Gemfile")
 	case "terraform":

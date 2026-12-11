@@ -15,8 +15,6 @@ var CICmd = &model.CommandGroup{
 	Commands: []model.Command{
 		generateCmd,
 		releaseCmd,
-		suggestCmd,
-		finalizeCmd,
 		prDescriptionCmd,
 		createOrUpdatePRCmd,
 		fanoutFinalizeCmd,
@@ -26,5 +24,9 @@ var CICmd = &model.CommandGroup{
 		ciTestCmd,
 		logResultCmd,
 		validateCmd,
+
+		// Removed commands kept so outdated CI steps fail loudly
+		removedSuggestCmd,
+		removedFinalizeCmd,
 	},
 }

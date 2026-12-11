@@ -41,10 +41,10 @@ Use this CLI to:
 - Lint and validate OpenAPI specs
 - Create, manage, and run Speakeasy workflows
 - Configure GitHub Actions for Speakeasy workflows
-- Suggest improvements to OpenAPI specs
 
 Generate from OpenAPI Specs:
 - Client and Server SDKs in GO, Python, TypeScript, Java, PHP, C#, Ruby
+- Rust client SDKs (alpha)
 - Postman collections
 - Terraform providers
 - MCP Servers
@@ -91,7 +91,6 @@ func Init(version, artifactArch string) {
 	authInit()
 	mergeInit()
 	addCommand(rootCmd, overlayCmd)
-	addCommand(rootCmd, suggestCmd)
 	addCommand(rootCmd, testCmd)
 	addCommand(rootCmd, defaultCodeSamplesCmd)
 	updateInit(version, artifactArch)
@@ -100,7 +99,6 @@ func Init(version, artifactArch string) {
 	addCommand(rootCmd, tagCmd)
 	addCommand(rootCmd, cleanCmd)
 
-	addCommand(rootCmd, AskCmd)
 	addCommand(rootCmd, reproCmd)
 	addCommand(rootCmd, diffCmd)
 	addCommand(rootCmd, orphanedFilesCmd)

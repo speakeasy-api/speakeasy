@@ -46,10 +46,10 @@ require (
 	github.com/speakeasy-api/git-diff-parser v0.2.0
 	github.com/speakeasy-api/gram v0.0.0-20260121234743-5a36906a8929
 	github.com/speakeasy-api/huh v1.1.2
-	github.com/speakeasy-api/jq v0.13.1-0.20261202102010-5ddc7f2b8353
+	github.com/speakeasy-api/jq v0.14.0
 	github.com/speakeasy-api/openapi v1.28.1
-	github.com/speakeasy-api/openapi-generation/v2 v2.969.7-0.20261202110556-7bcaacdfa113
-	github.com/speakeasy-api/sdk-gen-config v1.62.1-0.20261202102108-de53137a6707
+	github.com/speakeasy-api/openapi-generation/v2 v2.973.1
+	github.com/speakeasy-api/sdk-gen-config v1.64.0
 	github.com/speakeasy-api/speakeasy-agent-mode-content v0.2.12
 	github.com/speakeasy-api/speakeasy-client-sdk-go/v3 v3.28.1
 	github.com/speakeasy-api/speakeasy-core v0.24.1-0.20261202104339-1259dc9fa0b2
