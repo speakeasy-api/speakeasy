@@ -118,7 +118,7 @@ func runSnip(ctx context.Context, flags snipFlags) error {
 	allOperations = append(allOperations, flags.Operations...)
 
 	// Setup output
-	out, _, err := setupOutput(ctx, flags.Out)
+	out, _, err := setupOutput(flags.Schema, flags.Out)
 	if err != nil {
 		return err
 	}

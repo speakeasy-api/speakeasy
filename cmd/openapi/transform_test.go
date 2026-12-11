@@ -114,3 +114,43 @@ func TestRunFormat_RejectsUnknownStyleBeforeCreate(t *testing.T) {
 	_, statErr := os.Stat(outputPath)
 	require.ErrorIs(t, statErr, os.ErrNotExist, "rejected output should not be created")
 }
+
+func TestRunFormat_RejectsOutputAliasingSchema(t *testing.T) {
+	t.Parallel()
+
+	for _, name := range []string{"same path", "hard link"} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			inputPath := filepath.Join(dir, "input.json")
+			input := `{"paths":{},"openapi":"3.0.0","info":{"version":"1","title":"T"}}`
+			if err := os.WriteFile(inputPath, []byte(input), 0o600); err != nil {
+				t.Fatal(err)
+			}
+
+			outputPath := inputPath
+			if name == "hard link" {
+				outputPath = filepath.Join(dir, "output.json")
+				if err := os.Link(inputPath, outputPath); err != nil {
+					t.Fatal(err)
+				}
+			}
+
+			formatErr := runFormat(context.Background(), formatFlags{
+				Schema: inputPath,
+				Out:    outputPath,
+				Style:  "sorted",
+			})
+
+			actual, err := os.ReadFile(inputPath)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(actual) != input {
+				t.Errorf("schema changed: got %q, want %q", actual, input)
+			}
+			if formatErr == nil || formatErr.Error() != "output file must differ from the input schema" {
+				t.Errorf("expected a same-file error, got %v", formatErr)
+			}
+		})
+	}
+}
