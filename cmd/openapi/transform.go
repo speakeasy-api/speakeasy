@@ -133,7 +133,7 @@ type normalizeFlags struct {
 }
 
 func runNormalize(ctx context.Context, flags normalizeFlags) error {
-	out, yamlOut, err := setupOutput(ctx, flags.Out)
+	out, yamlOut, err := setupOutput(flags.Schema, flags.Out)
 	if err != nil {
 		return err
 	}
@@ -143,7 +143,7 @@ func runNormalize(ctx context.Context, flags normalizeFlags) error {
 }
 
 func runRemoveUnused(ctx context.Context, flags basicFlagsI) error {
-	out, yamlOut, err := setupOutput(ctx, flags.Out)
+	out, yamlOut, err := setupOutput(flags.Schema, flags.Out)
 	if err != nil {
 		return err
 	}
@@ -153,7 +153,7 @@ func runRemoveUnused(ctx context.Context, flags basicFlagsI) error {
 }
 
 func runConvertSwagger(ctx context.Context, flags convertSwaggerFlags) error {
-	out, yamlOut, err := setupOutput(ctx, flags.Out)
+	out, yamlOut, err := setupOutput(flags.Schema, flags.Out)
 	if err != nil {
 		return err
 	}
@@ -163,7 +163,7 @@ func runConvertSwagger(ctx context.Context, flags convertSwaggerFlags) error {
 }
 
 func runFilterOperations(ctx context.Context, flags filterOperationsFlags) error {
-	out, yamlOut, err := setupOutput(ctx, flags.Out)
+	out, yamlOut, err := setupOutput(flags.Schema, flags.Out)
 	if err != nil {
 		return err
 	}
@@ -173,7 +173,7 @@ func runFilterOperations(ctx context.Context, flags filterOperationsFlags) error
 }
 
 func runCleanup(ctx context.Context, flags basicFlagsI) error {
-	out, yamlOut, err := setupOutput(ctx, flags.Out)
+	out, yamlOut, err := setupOutput(flags.Schema, flags.Out)
 	if err != nil {
 		return err
 	}
@@ -191,7 +191,7 @@ func runFormat(ctx context.Context, flags formatFlags) error {
 		return fmt.Errorf("sorted formatting only supports JSON output")
 	}
 
-	out, yamlOut, err := setupOutput(ctx, flags.Out)
+	out, yamlOut, err := setupOutput(flags.Schema, flags.Out)
 	if err != nil {
 		return err
 	}
@@ -204,10 +204,16 @@ func runFormat(ctx context.Context, flags formatFlags) error {
 	return transform.FormatSortedDocument(flags.Schema, yamlOut, out)
 }
 
-func setupOutput(_ context.Context, out string) (*os.File, bool, error) {
+func setupOutput(schema, out string) (*os.File, bool, error) {
 	yamlOut := utils.HasYAMLExt(strings.ToLower(out))
 
 	if out != "" {
+		schemaInfo, schemaErr := os.Stat(schema)
+		outInfo, outErr := os.Stat(out)
+		if schemaErr == nil && outErr == nil && os.SameFile(schemaInfo, outInfo) {
+			return nil, yamlOut, fmt.Errorf("output file must differ from the input schema")
+		}
+
 		file, err := os.Create(out)
 		if err != nil {
 			return nil, yamlOut, err
