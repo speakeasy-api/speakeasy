@@ -269,18 +269,11 @@ func executeDiff(ctx context.Context, params DiffParams) error {
 
 // formatAndCopySpec formats a spec to YAML and copies it to the destination path
 func formatAndCopySpec(ctx context.Context, srcPath, dstPath string) error {
-	formattedPath, err := formatSpecToYAML(ctx, srcPath)
-	if err != nil {
-		return err
+	var buf bytes.Buffer
+	if err := transform.FormatDocument(ctx, srcPath, true, &buf); err != nil {
+		return fmt.Errorf("failed to format spec: %w", err)
 	}
-
-	// Read formatted content and write to destination
-	content, err := os.ReadFile(formattedPath)
-	if err != nil {
-		return fmt.Errorf("failed to read formatted spec: %w", err)
-	}
-
-	if err := os.WriteFile(dstPath, content, 0o644); err != nil {
+	if err := os.WriteFile(dstPath, buf.Bytes(), 0o644); err != nil {
 		return fmt.Errorf("failed to write spec: %w", err)
 	}
 
@@ -359,30 +352,6 @@ func printDiffSeparator(logger log.Logger, title string) {
 		logger.Infof("SDK Changes (%s):", title)
 	}
 	logger.Infof("────────────────────────────────────────")
-}
-
-// formatSpecToYAML formats an OpenAPI spec to YAML and writes it to a new file
-// Returns the path to the formatted file (same directory, .yaml extension)
-func formatSpecToYAML(ctx context.Context, specPath string) (string, error) {
-	// Determine output path - replace extension with .yaml
-	dir := filepath.Dir(specPath)
-	base := filepath.Base(specPath)
-	ext := filepath.Ext(base)
-	name := strings.TrimSuffix(base, ext)
-	outputPath := filepath.Join(dir, name+".formatted.yaml")
-
-	// Format the spec
-	var buf bytes.Buffer
-	if err := transform.FormatDocument(ctx, specPath, true, &buf); err != nil {
-		return "", fmt.Errorf("failed to format spec: %w", err)
-	}
-
-	// Write the formatted spec
-	if err := os.WriteFile(outputPath, buf.Bytes(), 0o644); err != nil {
-		return "", fmt.Errorf("failed to write formatted spec: %w", err)
-	}
-
-	return outputPath, nil
 }
 
 // copyFile copies a file from src to dst
